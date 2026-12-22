@@ -1,4 +1,32 @@
-姓名：绝境战域3D
+姓名name: 绝境战域3D
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - run: |
+          unzip -oq 绝境战域3D-军械版.zip
+          cd game
+          sh gen-keystore.sh
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../绝境战域3D-v1.0.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 绝境战域3D
+          path: 绝境战域3D-v1.0.apk
+          if-no-files-found: error
+：绝境战域3D
 在……之上: [workflow_dispatch]招聘workflow_dispatch]
 招聘::
   建立:建立:
