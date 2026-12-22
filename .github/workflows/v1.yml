@@ -1,25 +1,25 @@
-name: 绝境战域
-on: [workflow_dispatch]
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
-      - run: |
-          unzip -oq 绝境战域-工程.zip
-          cd game
-          sh gen-keystore.sh
-          gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../绝境战域-v1.0.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: 绝境战域
-          path: 绝境战域-v1.0.apk
-          if-no-files-found: error
+姓名：绝境战域3D
+在……之上: [workflow_dispatch]招聘workflow_dispatch]
+招聘::
+  建立:建立:
+run-on:ubuntu-最新
+    步骤:
+-使用：操作/签出@v4
+-用途：操作/设置-Java@v4
+        和……一起:
+分布：temurin
+java版："17"'17'
+-用途：gradle/操作/设置-Gradle@v4
+        和……一起:
+gradle-version：'8.7'gradle-version: '8.7'
+- 跑: |跑:|
+unzip-oq绝境战场3D-军械版。拉链
+CD游戏
+sh gen-keystore.shh gen-keystore.sh
+gradle装配调试-无守护程序
+        和……一起:
+CP app/build/outputs/apk/debug/app-debug.apk../绝境战场3D-v1.0.apk
+        和……一起:
+          姓名：绝境战域3D
+路径：绝境战场3D-v1.0.apk
+如果未找到文件：错误
